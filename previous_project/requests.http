@@ -1,0 +1,22 @@
+### Get all tasks
+GET http://localhost:3000/api/tasks
+
+### Create new task
+POST http://localhost:3000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Belajar deploy ke Vercel"
+}
+
+### Update task
+PUT http://localhost:3000/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Belajar Express.js",
+  "completed": true
+}
+
+### Delete task
+DELETE http://localhost:3000/api/tasks/2

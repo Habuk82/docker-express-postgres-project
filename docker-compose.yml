@@ -1,0 +1,32 @@
+services:
+  api:
+    build: ./server
+    container_name: express-api
+    ports:
+      - "${PORT-3000}:3000"
+    environment:
+      - NODE_ENV=development
+      - POSTGRES_USER=${POSTGRES_USER-app}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD-secret}
+      - POSTGRES_DB=${POSTGRES_DB-appdb}
+      - POSTGRES_HOST=db
+      - POSTGRES_PORT=5432
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    container_name: pg-db
+    restart: always
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER-app}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD-secret}
+      - POSTGRES_DB=${POSTGRES_DB-appdb}
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  dbdata:
